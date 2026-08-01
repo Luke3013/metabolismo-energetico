@@ -1,0 +1,66 @@
+# TRILHA
+
+titulo: Energia em movimento
+descricao: Uma trilha para observar, registrar e explicar transformações de energia.
+
+## OBJETIVO
+
+id: reconhecer_transformacoes
+titulo: Reconhecer transformações de energia
+
+### META
+
+Identificar transformações de energia presentes em situações do cotidiano.
+
+### LEITURA
+
+tipo: material
+orientacao: Abra o material didático nas páginas 18 a 21. Leia o texto e observe atentamente as imagens.
+
+### PERGUNTA
+
+id: exemplos_cotidiano
+enunciado: No caderno, registre dois exemplos de transformação de energia que você observa em casa.
+
+### PERGUNTA
+
+id: cadeia_transformacao
+enunciado: Escolha um dos exemplos e represente a sequência de transformações com setas.
+
+## OBJETIVO
+
+id: explicar_conservacao
+titulo: Explicar a conservação da energia
+
+### META
+
+Compreender que a energia se transforma, mas não desaparece durante um processo.
+
+### LEITURA
+
+tipo: texto
+orientacao: Leia o trecho abaixo e destaque no caderno a ideia principal.
+conteudo: Em um sistema, a energia pode mudar de forma e ser transferida entre corpos. Mesmo quando parte dela se dispersa como calor, a quantidade total de energia é conservada.
+
+### PERGUNTA
+
+id: freio_bicicleta
+enunciado: Explique no caderno por que o freio de uma bicicleta aquece durante uma descida.
+
+## FINALIZACAO
+
+titulo: Finalize sua trilha
+mensagem: Você chegou à última etapa. Organize seus registros antes de concluir.
+
+### ACAO
+
+id: envio_plurall
+titulo: Envie sua produção
+instrucao: Fotografe as respostas do caderno e envie pela atividade indicada na Plurall.
+
+### ACAO
+
+id: discussao_teams
+titulo: Converse com seu grupo
+instrucao: Compartilhe uma de suas conclusões e participe da discussão do grupo no Teams.
+

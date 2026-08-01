@@ -1,0 +1,7 @@
+trilha_id: energia_e_transformacoes
+versao: 1
+titulo: Energia em movimento
+total_alunos: 30
+apps_script_url: https://script.google.com/macros/s/AKfycbwlJDilcJ2VLWdzjPxE9krRr4B3pBaiBdhG51zeE7_vzugCam3csA3SqEoSt8wM6LAYSg/exec
+tema: esmeralda
+efeitos_sonoros: sim

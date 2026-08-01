@@ -1,0 +1,30 @@
+# Planilhas, exportações e dados operacionais
+*.xlsx
+*.xls
+*.csv
+*.tsv
+outputs/
+
+# Segredos e configurações locais
+.env
+.env.*
+*.local
+
+# Dependências e ambientes
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Artefatos de geração e teste
+*_preview.png
+*.log
+coverage/
+
+# Editores e sistema operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
