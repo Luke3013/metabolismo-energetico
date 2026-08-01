@@ -3,6 +3,7 @@ const SHEETS = Object.freeze({
   CHECKPOINTS: 'CHECKPOINTS',
   EVENTS: 'EVENTOS',
 });
+const PARTICIPANT_CREATION_ID_COLUMN = 6;
 
 function doGet(e) {
   const callback = String(e && e.parameter && e.parameter.callback || '');
@@ -40,7 +41,7 @@ function createStudent_(payload) {
     const sheet = sheet_(SHEETS.PARTICIPANTS);
     const lastRow = sheet.getLastRow();
     if (lastRow > 1) {
-      const creationIds = sheet.getRange(2, 7, lastRow - 1, 1).getDisplayValues();
+      const creationIds = sheet.getRange(2, PARTICIPANT_CREATION_ID_COLUMN, lastRow - 1, 1).getDisplayValues();
       for (let index = 0; index < creationIds.length; index += 1) {
         if (creationIds[index][0] === String(payload.creationId)) {
           return { studentId: 'A' + String(index + 1).padStart(2, '0'), duplicate: true };
