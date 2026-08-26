@@ -59,6 +59,9 @@ h1 { margin: 0; font-size: clamp(1.75rem, 7vw, 3rem); line-height: 1.08; letter-
 .task h2 { margin: 0 0 .55rem; font-size: 1.14rem; }
 .task p { margin: 0; line-height: 1.58; }
 .reading-text { margin-top: .85rem !important; padding: 1rem; border-left: 3px solid #7dbd9e; background: #f1f7f2; }
+.content-media { margin: 1.15rem 0 0; }
+.content-media img { display: block; width: 100%; max-height: 32rem; object-fit: contain; border: 1px solid var(--line); border-radius: 1rem; background: #f1f4ef; }
+.content-media figcaption { margin-top: .55rem; color: var(--muted); font-size: .82rem; line-height: 1.45; text-align: center; }
 .collective { display: flex; align-items: center; justify-content: space-between; gap: .7rem; margin: 1.15rem 0 .65rem; color: var(--muted); font-size: .82rem; }
 .collective strong { color: var(--ink); }
 

@@ -1,12 +1,37 @@
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Gera o JSON de uma trilha.")
+    parser.add_argument(
+        "pasta",
+        nargs="?",
+        default=".",
+        help="Pasta da trilha, relativa à raiz do projeto (padrão: .)",
+    )
+    parser.add_argument("--check", action="store_true", help="Apenas valida os arquivos")
+    return parser.parse_args()
+
+
+def trail_root(raw_path: str) -> Path:
+    path = Path(raw_path)
+    resolved = (path if path.is_absolute() else PROJECT_ROOT / path).resolve()
+    try:
+        resolved.relative_to(PROJECT_ROOT)
+    except ValueError as exc:
+        raise ValueError("A pasta da trilha deve estar dentro do projeto") from exc
+    if not resolved.is_dir():
+        raise ValueError(f"Pasta da trilha não encontrada: {raw_path}")
+    return resolved
 
 
 def parse_bool(value: str) -> bool:
@@ -35,6 +60,47 @@ def text_from(lines: list[str], ignored_keys: set[str] | None = None) -> str:
             continue
         paragraphs.append(stripped)
     return " ".join(paragraphs)
+
+
+def media_from(
+    values: dict[str, str],
+    label: str,
+    base_dir: Path,
+    errors: list[str],
+) -> dict[str, str]:
+    image = values.get("imagem", "").strip()
+    alt = values.get("imagem_alt", "").strip()
+    caption = values.get("legenda", "").strip()
+
+    if not image:
+        if alt or caption:
+            errors.append(f"{label}: imagem_alt ou legenda informada sem imagem")
+        return {}
+    if not alt:
+        errors.append(f"{label}: imagem_alt é obrigatório quando imagem é informada")
+
+    if image.startswith("https://"):
+        pass
+    elif re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", image):
+        errors.append(f"{label}: imagem deve usar HTTPS ou um caminho relativo")
+    else:
+        image_path = Path(image)
+        if image_path.is_absolute():
+            errors.append(f"{label}: imagem local deve usar um caminho relativo")
+        else:
+            resolved = (base_dir / image_path).resolve()
+            try:
+                resolved.relative_to(base_dir.resolve())
+            except ValueError:
+                errors.append(f"{label}: imagem deve permanecer dentro da pasta da trilha")
+            else:
+                if not resolved.is_file():
+                    errors.append(f"{label}: arquivo de imagem não encontrado: {image}")
+
+    media = {"imagem": image, "imagemAlt": alt}
+    if caption:
+        media["legenda"] = caption
+    return media
 
 
 def parse_config(path: Path) -> dict:
@@ -149,6 +215,12 @@ def parse_trilha(path: Path) -> dict:
                     "id": qid,
                     "numero": question_number,
                     "enunciado": q.get("enunciado", ""),
+                    **media_from(
+                        q,
+                        f"Objetivo {number}, pergunta {q_number}",
+                        path.parent,
+                        errors,
+                    ),
                 }
             )
 
@@ -157,10 +229,17 @@ def parse_trilha(path: Path) -> dict:
                 "id": oid,
                 "titulo": top.get("titulo", ""),
                 "meta": goal,
+                **media_from(top, f"Objetivo {number}", path.parent, errors),
                 "leitura": {
                     "tipo": reading.get("tipo", "material"),
                     "orientacao": reading.get("orientacao", ""),
                     "conteudo": reading.get("conteudo", ""),
+                    **media_from(
+                        reading,
+                        f"Objetivo {number}, leitura",
+                        path.parent,
+                        errors,
+                    ),
                 },
                 "perguntas": questions,
             }
@@ -174,7 +253,17 @@ def parse_trilha(path: Path) -> dict:
         action = key_values(action_block)
         if not action.get("id") or not action.get("titulo") or not action.get("instrucao"):
             errors.append(f"Ação final {number}: id, titulo e instrucao são obrigatórios")
-        actions.append(action)
+        parsed_action = {
+            "id": action.get("id", ""),
+            "titulo": action.get("titulo", ""),
+            "instrucao": action.get("instrucao", ""),
+            **media_from(action, f"Ação final {number}", path.parent, errors),
+        }
+        if action.get("link"):
+            parsed_action["link"] = action["link"]
+        actions.append(parsed_action)
+
+    final_media = media_from(final_meta, "Finalização", path.parent, errors)
 
     if not objectives:
         errors.append("trilha.txt: inclua pelo menos um OBJETIVO")
@@ -190,6 +279,7 @@ def parse_trilha(path: Path) -> dict:
         "finalizacao": {
             "titulo": final_meta.get("titulo", "Finalização"),
             "mensagem": final_meta.get("mensagem", "Conclua as ações finais."),
+            **final_media,
             "acoes": actions,
         },
     }
@@ -197,19 +287,21 @@ def parse_trilha(path: Path) -> dict:
 
 def main() -> int:
     try:
-        config = parse_config(ROOT / "config.txt")
-        trail = parse_trilha(ROOT / "trilha.txt")
+        args = parse_args()
+        root = trail_root(args.pasta)
+        config = parse_config(root / "config.txt")
+        trail = parse_trilha(root / "trilha.txt")
         output = {"config": config, **trail}
         checkpoints = sum(1 + len(item["perguntas"]) for item in trail["objetivos"])
         checkpoints += len(trail["finalizacao"]["acoes"])
         print(f"Trilha válida: {len(trail['objetivos'])} objetivos e {checkpoints} checkpoints.")
-        if "--check" in sys.argv:
+        if args.check:
             return 0
-        destination = ROOT / "trilha.json"
+        destination = root / "trilha.json"
         destination.write_text(
             json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
-        print(f"JSON gerado em {destination.relative_to(ROOT)}")
+        print(f"JSON gerado em {destination.relative_to(PROJECT_ROOT)}")
         return 0
     except (OSError, ValueError) as exc:
         print(f"Falha na validação:\n{exc}", file=sys.stderr)

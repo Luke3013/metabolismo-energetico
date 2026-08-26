@@ -30,18 +30,27 @@ function tasksFor(page) {
       title: action.titulo,
       body: action.instrucao,
       link: action.link,
+      image: action.imagem,
+      imageAlt: action.imagemAlt,
+      caption: action.legenda,
     }));
   }
   return [
     {
       id: `${page.id}.leitura`, type: "Leitura", title: "Faça a leitura",
       body: page.leitura.orientacao, content: page.leitura.conteudo,
+      image: page.leitura.imagem,
+      imageAlt: page.leitura.imagemAlt,
+      caption: page.leitura.legenda,
     },
     ...page.perguntas.map((question, index) => ({
       id: `${page.id}.pergunta.${question.id}`,
       type: `Pergunta ${question.numero ?? index + 1}`,
       title: "Responda no caderno",
       body: question.enunciado,
+      image: question.imagem,
+      imageAlt: question.imagemAlt,
+      caption: question.legenda,
     })),
   ];
 }
@@ -133,6 +142,23 @@ function collectiveFor(task) {
   return 12 + ([...task.id].reduce((a, c) => a + c.charCodeAt(0), 0) % 48);
 }
 
+function escapeHtml(value) {
+  const characters = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  return String(value).replace(/[&<>"']/g, (character) => characters[character]);
+}
+
+function mediaTemplate(item) {
+  if (!item.image && !item.imagem) return "";
+  const source = item.image ?? item.imagem;
+  const alt = item.imageAlt ?? item.imagemAlt ?? "";
+  const caption = item.caption ?? item.legenda;
+  return `
+    <figure class="content-media">
+      <img src="${escapeHtml(source)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" />
+      ${caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : ""}
+    </figure>`;
+}
+
 function taskTemplate(task) {
   const complete = isComplete(task.id);
   const pending = state.completed[task.id]?.pending;
@@ -142,6 +168,7 @@ function taskTemplate(task) {
       <h2>${task.title}</h2>
       <p>${task.body}</p>
       ${task.content ? `<p class="reading-text">${task.content}</p>` : ""}
+      ${mediaTemplate(task)}
       ${task.link ? `<p><a href="${task.link}" target="_blank" rel="noopener">Abrir recurso</a></p>` : ""}
       <div class="collective"><span>Progresso da turma</span><strong>${collectiveFor(task)}% já concluiu</strong></div>
       <button class="confirm-control ${complete ? "is-complete" : ""} ${pending ? "is-pending" : ""}" data-confirm="${task.id}" ${complete ? "disabled" : ""} aria-label="${complete ? "Tarefa concluída" : "Deslize ou toque para concluir"}">
@@ -167,6 +194,7 @@ function render() {
       <p class="page-index">${page.type === "final" ? "Finalização" : `Objetivo ${currentPage + 1} de ${trail.objetivos.length}`}</p>
       <h1>${page.titulo}</h1>
       <p class="goal">${page.type === "final" ? page.mensagem : page.meta}</p>
+      ${mediaTemplate(page)}
       <div class="task-list">${visibleTasks.map(taskTemplate).join("")}</div>
       ${finalComplete ? `<div class="completion"><strong>Trilha concluída!</strong><span>Seus checkpoints foram registrados. Você pode voltar para consultar as etapas.</span></div>` : ""}
       <nav class="page-nav" aria-label="Navegação entre objetivos">

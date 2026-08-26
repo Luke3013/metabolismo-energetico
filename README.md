@@ -6,7 +6,7 @@ Aplicação mobile-first para conduzir alunos por objetivos, leituras, perguntas
 
 - `trilha.txt`: objetivos, leituras, perguntas e finalização.
 - `config.txt`: identificador, versão, total de alunos e URL do Apps Script.
-- `tools/build_trilha.py`: valida os arquivos e gera `trilha.json`.
+- `tools/build_trilha.py`: motor único que valida e gera o `trilha.json` de qualquer pasta de trilha.
 - `index.html`, `scripts` e `styles`: frontend em HTML, CSS e JavaScript puro.
 - `tools/apps_script_Code.gs`: interface mínima de registro.
 - `tools/build_planilha.mjs`: gerador do modelo de planilha.
@@ -14,8 +14,11 @@ Aplicação mobile-first para conduzir alunos por objetivos, leituras, perguntas
 ## Gerar e validar a trilha
 
 ```powershell
-python tools/build_trilha.py
-python tools/build_trilha.py --check
+python tools/build_trilha.py .
+python tools/build_trilha.py trilha-02
+python tools/build_trilha.py trilha-03
+
+python tools/build_trilha.py trilha-02 --check
 ```
 
 ## Executar localmente
@@ -25,6 +28,18 @@ python -m http.server 8000
 ```
 
 Abra `http://localhost:8000/`. Para testar em um celular na mesma rede, use o endereço IPv4 do computador e a porta 8000.
+
+## Adicionar imagens
+
+Salve a imagem dentro da pasta da própria trilha, por exemplo em `images/fotossintese.png`. No bloco desejado de `trilha.txt` — objetivo, leitura, pergunta, finalização ou ação final — inclua:
+
+```text
+imagem: images/fotossintese.png
+imagem_alt: Esquema do processo de fotossíntese
+legenda: A legenda é opcional.
+```
+
+`imagem_alt` é obrigatório para acessibilidade. O motor aceita caminhos relativos dentro da pasta da trilha ou URLs HTTPS e interrompe a geração quando um arquivo local não existe.
 
 ## Documentação operacional
 
