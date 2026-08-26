@@ -108,6 +108,7 @@ def parse_trilha(path: Path) -> dict:
     errors: list[str] = []
     objectives: list[dict] = []
     used_ids: set[str] = set()
+    question_number = 0
 
     for number, start in enumerate(objective_starts, 1):
         later = [i for i in objective_starts if i > start]
@@ -142,7 +143,14 @@ def parse_trilha(path: Path) -> dict:
             if full_id in used_ids:
                 errors.append(f"Checkpoint duplicado: {full_id}")
             used_ids.add(full_id)
-            questions.append({"id": qid, "enunciado": q.get("enunciado", "")})
+            question_number += 1
+            questions.append(
+                {
+                    "id": qid,
+                    "numero": question_number,
+                    "enunciado": q.get("enunciado", ""),
+                }
+            )
 
         objectives.append(
             {

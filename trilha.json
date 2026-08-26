@@ -23,7 +23,8 @@
       "perguntas": [
         {
           "id": "ligacao_quimica",
-          "enunciado": "Responda no caderno: Em qual forma a energia é captada pelas plantas? Para qual forma a energia é transformada na fotossíntese? Como essa energia é utilizada pelos seres vivos?"
+          "numero": 1,
+          "enunciado": "Em qual forma a energia é captada pelas plantas? Para qual forma a energia é transformada na fotossíntese? Como essa energia é utilizada pelos seres vivos?"
         }
       ]
     },
@@ -39,11 +40,13 @@
       "perguntas": [
         {
           "id": "reagentes_produtos_fotossintese",
-          "enunciado": "Responda no caderno: Quais substâncias são necessárias para que a fotossíntese aconteça? Quais substâncias são formadas na fotossíntese?"
+          "numero": 2,
+          "enunciado": "Quais substâncias são necessárias para que a fotossíntese aconteça? Quais substâncias são formadas na fotossíntese?"
         },
         {
           "id": "reagentes_produtos_respiracao",
-          "enunciado": "Responda no caderno: Quais substâncias são necessárias para que a respiração celular aconteça? Quais substâncias são formadas na respiração celular?"
+          "numero": 3,
+          "enunciado": "Quais substâncias são necessárias para que a respiração celular aconteça? Quais substâncias são formadas na respiração celular?"
         }
       ]
     },
@@ -59,7 +62,8 @@
       "perguntas": [
         {
           "id": "papel_atp",
-          "enunciado": "Responda no caderno: O que é a molécula de ATP? Qual a sua função?"
+          "numero": 4,
+          "enunciado": "O que é a molécula de ATP? Qual a sua função?"
         }
       ]
     }

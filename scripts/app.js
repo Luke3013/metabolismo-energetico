@@ -39,7 +39,7 @@ function tasksFor(page) {
     },
     ...page.perguntas.map((question, index) => ({
       id: `${page.id}.pergunta.${question.id}`,
-      type: `Pergunta ${index + 1}`,
+      type: `Pergunta ${question.numero ?? index + 1}`,
       title: "Responda no caderno",
       body: question.enunciado,
     })),

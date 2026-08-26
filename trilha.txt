@@ -20,7 +20,7 @@ orientacao: Abra o Conecte Live - Biologia na página 134. Leia o texto com calm
 ### PERGUNTA
 
 id: ligacao_quimica
-enunciado: Responda no caderno: Em qual forma a energia é captada pelas plantas? Para qual forma a energia é transformada na fotossíntese? Como essa energia é utilizada pelos seres vivos?
+enunciado: Em qual forma a energia é captada pelas plantas? Para qual forma a energia é transformada na fotossíntese? Como essa energia é utilizada pelos seres vivos?
 
 ## OBJETIVO
 
@@ -39,12 +39,12 @@ orientacao: Abra o Conecte Live - Biologia na página 135. Leia o item "As rela�
 ### PERGUNTA
 
 id: reagentes_produtos_fotossintese
-enunciado: Responda no caderno: Quais substâncias são necessárias para que a fotossíntese aconteça? Quais substâncias são formadas na fotossíntese?
+enunciado: Quais substâncias são necessárias para que a fotossíntese aconteça? Quais substâncias são formadas na fotossíntese?
 
 ### PERGUNTA
 
 id: reagentes_produtos_respiracao
-enunciado: Responda no caderno: Quais substâncias são necessárias para que a respiração celular aconteça? Quais substâncias são formadas na respiração celular?
+enunciado: Quais substâncias são necessárias para que a respiração celular aconteça? Quais substâncias são formadas na respiração celular?
 
 ## OBJETIVO
 
@@ -63,7 +63,7 @@ orientacao: Abra o Conecte Live - Biologia na página 138-139. Leia o item "ATP,
 ### PERGUNTA
 
 id: papel_atp
-enunciado: Responda no caderno: O que é a molécula de ATP? Qual a sua função?
+enunciado: O que é a molécula de ATP? Qual a sua função?
 
 ## FINALIZACAO
 
