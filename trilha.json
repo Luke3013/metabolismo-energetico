@@ -1,66 +1,82 @@
 {
   "config": {
-    "trilhaId": "energia_e_transformacoes",
+    "trilhaId": "metabolismo_energetico",
     "versao": 1,
-    "titulo": "Energia em movimento",
-    "totalAlunos": 30,
+    "titulo": "Metabolismo Energético",
+    "totalAlunos": 78,
     "appsScriptUrl": "https://script.google.com/macros/s/AKfycbwlJDilcJ2VLWdzjPxE9krRr4B3pBaiBdhG51zeE7_vzugCam3csA3SqEoSt8wM6LAYSg/exec",
     "tema": "esmeralda",
     "efeitosSonoros": true
   },
-  "titulo": "Energia em movimento",
-  "descricao": "Uma trilha para observar, registrar e explicar transformações de energia.",
+  "titulo": "Metabolismo Energético",
+  "descricao": "Uma trilha sobre as relações entre energia e vida.",
   "objetivos": [
     {
-      "id": "reconhecer_transformacoes",
-      "titulo": "Reconhecer transformações de energia",
-      "meta": "Identificar transformações de energia presentes em situações do cotidiano.",
+      "id": "energia_potencial_quimica",
+      "titulo": "Moléculas orgânicas & Energia potencial química",
+      "meta": "Reconhecer que moléculas orgânicas são ricas em energia potencial química, que pode ser utilizada pelos seres vivos e Reconhecer a importância da energia luminosa emitida pelo Sol para obtenção de energia das plantas.",
       "leitura": {
         "tipo": "material",
-        "orientacao": "Abra o material didático nas páginas 18 a 21. Leia o texto e observe atentamente as imagens.",
+        "orientacao": "Abra o Conecte Live - Biologia na página 134. Leia o texto com calma e atenção.",
         "conteudo": ""
       },
       "perguntas": [
         {
-          "id": "exemplos_cotidiano",
-          "enunciado": "No caderno, registre dois exemplos de transformação de energia que você observa em casa."
-        },
-        {
-          "id": "cadeia_transformacao",
-          "enunciado": "Escolha um dos exemplos e represente a sequência de transformações com setas."
+          "id": "ligacao_quimica",
+          "enunciado": "Responda no caderno: Em qual forma a energia é captada pelas plantas? Para qual forma a energia é transformada na fotossíntese? Como essa energia é utilizada pelos seres vivos?"
         }
       ]
     },
     {
-      "id": "explicar_conservacao",
-      "titulo": "Explicar a conservação da energia",
-      "meta": "Compreender que a energia se transforma, mas não desaparece durante um processo.",
+      "id": "fotossintese_respiracao",
+      "titulo": "Equações Gerais",
+      "meta": "Identificar as equações gerais da fotossíntese e da respiração celular.",
       "leitura": {
-        "tipo": "texto",
-        "orientacao": "Leia o trecho abaixo e destaque no caderno a ideia principal.",
-        "conteudo": "Em um sistema, a energia pode mudar de forma e ser transferida entre corpos. Mesmo quando parte dela se dispersa como calor, a quantidade total de energia é conservada."
+        "tipo": "material",
+        "orientacao": "Abra o Conecte Live - Biologia na página 135. Leia o item \"As relações entre a fotossíntese e a respiração\" e preste atenção nos esquemas que representam os dois processos.",
+        "conteudo": ""
       },
       "perguntas": [
         {
-          "id": "freio_bicicleta",
-          "enunciado": "Explique no caderno por que o freio de uma bicicleta aquece durante uma descida."
+          "id": "reagentes_produtos_fotossintese",
+          "enunciado": "Responda no caderno: Quais substâncias são necessárias para que a fotossíntese aconteça? Quais substâncias são formadas na fotossíntese?"
+        },
+        {
+          "id": "reagentes_produtos_respiracao",
+          "enunciado": "Responda no caderno: Quais substâncias são necessárias para que a respiração celular aconteça? Quais substâncias são formadas na respiração celular?"
+        }
+      ]
+    },
+    {
+      "id": "atp_energia",
+      "titulo": "O papel do ATP nos processos celulares",
+      "meta": "Compreender o papel do ATP como intermediário energético dos processos celulares.",
+      "leitura": {
+        "tipo": "material",
+        "orientacao": "Abra o Conecte Live - Biologia na página 138-139. Leia o item \"ATP, a moeda energética dos seres vivos\" e preste atenção nos esquemas que representam a molécula de ATP.",
+        "conteudo": ""
+      },
+      "perguntas": [
+        {
+          "id": "papel_atp",
+          "enunciado": "Responda no caderno: O que é a molécula de ATP? Qual a sua função?"
         }
       ]
     }
   ],
   "finalizacao": {
     "titulo": "Finalize sua trilha",
-    "mensagem": "Você chegou à última etapa. Organize seus registros antes de concluir.",
+    "mensagem": "Hora de realizar as entregas e discutir com os colegas.",
     "acoes": [
       {
         "id": "envio_plurall",
-        "titulo": "Envie sua produção",
+        "titulo": "Responsabilidade/Organização",
         "instrucao": "Fotografe as respostas do caderno e envie pela atividade indicada na Plurall."
       },
       {
         "id": "discussao_teams",
-        "titulo": "Converse com seu grupo",
-        "instrucao": "Compartilhe uma de suas conclusões e participe da discussão do grupo no Teams."
+        "titulo": "Autonomia",
+        "instrucao": "Não se esqueça de olhar o Teams e participar da discussão em grupo."
       }
     ]
   }
