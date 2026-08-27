@@ -1,0 +1,7 @@
+trilha_id: respiracao_celular
+versao: 1
+titulo: Respiração Celular
+total_alunos: 78
+apps_script_url: https://script.google.com/macros/s/AKfycbxDElQR-ySS7VfkkMixm7okRsHt0aDhhkxwUab-wPjYZ2xXc9vLC9jja2rWCr9dyB5E/exec
+tema: esmeralda
+efeitos_sonoros: sim

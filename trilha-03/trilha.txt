@@ -1,0 +1,131 @@
+# TRILHA
+
+titulo: Respiração Celular
+descricao: Detalhando as etapas da respiração celular.
+
+## OBJETIVO
+
+id: obtencao_energia
+titulo: Obtenção de Energia
+
+### META
+
+Reconhecer a respiração celular como a principal forma de obtenção de energia pelos seres vivos.
+
+### LEITURA
+
+tipo: material
+orientacao: Abra o Conecte Live - Biologia na página 135. Leia apenas o primeiro parágrafo do item "Fermentação: uma alternativa à respiração celular" com atenção.
+
+### PERGUNTA
+
+id: ligacao_quimica
+enunciado: Qual o papel da glicose na respiração celular?
+
+## OBJETIVO
+
+id: identificar_mitocondria
+titulo: Identificar as estruturas da mitocôndria.
+
+### META
+
+Reconhecer as organelas responsáveis pelo metabolismo energético em plantas e animais.
+
+### LEITURA
+
+tipo: material
+orientacao: Abra o Conecte Live - Biologia na página 139. Leia o item "Mitocôndrias: o local da respiração celular" e preste atenção na representação da mitocôndria.
+
+### PERGUNTA
+
+id: estrutura_mitocondria
+enunciado: O que são as cristas e o que é a matriz mitocondrial?
+
+## OBJETIVO
+
+id: etapas_respiracao
+titulo: Detalhamento das etapas da respiração celular.
+
+### META
+
+Distinguir as diferentes etapas da respiração celular.
+
+### LEITURA
+
+tipo: texto
+orientacao: Leia o trecho abaixo.
+conteudo: Ainda no citosol, a glicose passa pela Glicólise, a primeira etapa da respiração celular. Nesse processo, o carboidrato de 6 carbonos (glicose) dá origem a 2 moléculas de 3 carbonos (piruvato). Na quebra da ligação química, há a formação de ATP e a captura de um elétron pelo NAD.
+
+### LEITURA
+
+tipo: texto
+orientacao: Leia o trecho abaixo.
+conteudo: O piruvato sofre mais uma degradação e se transforma em um Acetil (molécula com 2 carbonos) e gás carbônico - com formação de mais ATP e captura de um elétron pelo NAD. O Acetil é carregado para dentro da mitocôndria pela coenzima A e adentra o Ciclo do Ácido Cítrico, também conhecido como Ciclo de Krebs. Nesse processo, o Acetil é completamente degradado em 2 moléculas de gás carbônico, com formação de ATP e captura de elétron pelo NAD.
+
+### PERGUNTA
+
+id: funcao_nad
+enunciado: Qual o papel do NAD na respiração celular?
+
+## OBJETIVO
+
+id: etapas_respiracao_2
+titulo: Detalhamento das etapas da respiração celular II.
+
+### META
+
+Descrever as transformações de energia que ocorrem ao longo dos processos do metabolismo energético.
+
+### LEITURA
+
+tipo: texto
+orientacao: Leia o trecho abaixo.
+conteudo: Sempre que o NAD captura um elétron, ele também captura um íon H+ e se transforma em NADH₂. Imerso na membrana das cristas mitocondriais, encontramos o complexo citocromo, que captura os elétrons do NADH₂, transformando-o em NAD novamente. O complexo citocromo entrega o elétron para o gás oxigênio do outro lado da membrana, transformando-o em água. Com isso, a quantidade de íons H+ de um lado da membrana diminui, e como na quebra do NADH₂ há formação de íons H+, a quantidade destes do outro lado aumenta. Dessa forma, temos uma diferença de concentração propícia para a difusão. Também nas membranas das cristas, encontramos a ATPSintase, uma proteína que facilita a passagem dos íons H+ de um lado para o outro. Conforme estes atravessam a ATPsintase, a energia do movimento é utilizada pela proteína para gerar moléculas de ATP a partir de ADP e Fosfato.
+
+### PERGUNTA
+
+id: funcao_atpsintase
+enunciado: Como a energia potencial química da glicose vira energia potencial química no ATP?
+
+### PERGUNTA
+
+id: funcao_o2
+enunciado: Qual o papel do oxigênio na respiração celular?
+
+## OBJETIVO
+
+id: explicacao_respiracao
+titulo: Explicação do processo metabólico.
+
+### META
+
+Explicar os diferentes processos do metabolismo energético.
+
+### LEITURA
+
+tipo: material
+orientacao: Observe a imagem.
+imagem: images/respiracao.png
+imagem_alt: Diagrama das etapas da respiração celular
+
+### PERGUNTA
+
+id: respiracao_exp
+enunciado: Relacione as três etapas da respiração celular.
+
+## FINALIZACAO
+
+titulo: Finalize sua trilha
+mensagem: Hora de realizar as entregas e discutir com os colegas.
+
+### ACAO
+
+id: envio_plurall
+titulo: Responsabilidade/Organização
+instrucao: Fotografe as respostas do caderno e envie pela atividade indicada na Plurall.
+
+### ACAO
+
+id: discussao_teams
+titulo: Autonomia
+instrucao: Não se esqueça de olhar o Teams e participar da discussão em grupo.
