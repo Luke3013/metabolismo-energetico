@@ -99,7 +99,7 @@ conteudo: No estroma, ocorre o Ciclo das Pentoses, também conhecido como Ciclo 
 ### PERGUNTA
 
 id: funcao_co2
-enunciado: Qual o papel do gás carbônico na fotossíntese? 
+enunciado: Qual o papel do gás carbônico na fotossíntese?
 
 ## OBJETIVO
 
