@@ -1,0 +1,7 @@
+trilha_id: fotossintese
+versao: 1
+titulo: Fotossíntese
+total_alunos: 78
+apps_script_url: https://script.google.com/macros/s/AKfycbyQXLnFiYlxzV2Y2Ctt9vTwqfgk74pCp-24GtwLUuWSCM87QA-ySKtVGqImVmvWseFv/exec
+tema: esmeralda
+efeitos_sonoros: sim

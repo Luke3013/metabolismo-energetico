@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#103d35" />
+    <meta name="description" content="Trilha de aprendizagem orientada por objetivos" />
+    <title>Trilha de aprendizagem</title>
+    <link rel="stylesheet" href="../styles/app.css?v=20260826-1" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__identity">
+        <span class="eyebrow">TRILHA DE APRENDIZAGEM</span>
+        <strong id="trail-title">Carregando...</strong>
+      </div>
+      <span id="student-id" class="student-badge" aria-label="Identificador do aluno">A--</span>
+    </header>
+
+    <div class="progress-shell" aria-label="Progresso individual">
+      <div class="progress-copy">
+        <span>Seu progresso</span>
+        <strong id="progress-label">0%</strong>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+    </div>
+
+    <main id="app" class="app-shell" aria-live="polite">
+      <section class="loading-card">Preparando sua trilha...</section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="../scripts/app.js?v=20260826-1"></script>
+  </body>
+</html>

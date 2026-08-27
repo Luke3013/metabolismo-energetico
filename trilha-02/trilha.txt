@@ -1,0 +1,140 @@
+# TRILHA
+
+titulo: Fotossíntese
+descricao: Detalhando as etapas da fotossíntese.
+
+## OBJETIVO
+
+id: energia_luminosa
+titulo: Importância do Sol
+
+### META
+
+Reconhecer a importância da energia luminosa emitida pelo Sol para obtenção de energia das plantas.
+
+### LEITURA
+
+tipo: material
+orientacao: Abra o Conecte Live - Biologia na página 142. Leia o item "Fotossíntese" e preste atenção na imagem e em sua legenda.
+
+### PERGUNTA
+
+id: clorofila_sol
+enunciado: Qual o papel do Sol na fotossíntese? Qual o papel da clorofila na fotossíntese?
+
+## OBJETIVO
+
+id: identificar_cloroplasto
+titulo: Identificar as estruturas do cloroplasto.
+
+### META
+
+Reconhecer as organelas responsáveis pelo metabolismo energético em plantas e animais.
+
+### LEITURA
+
+tipo: material
+orientacao: Abra o Conecte Live - Biologia na página 143. Leia o item "Cloroplastos: onde a fotossíntese acontece" e preste atenção na representação do cloroplasto.
+
+### PERGUNTA
+
+id: estrutura_cloroplasto
+enunciado: O que são os tilacoides e o que é o estroma?
+
+## OBJETIVO
+
+id: etapas_fotossintese
+titulo: Detalhamento das etapas da fotossíntese.
+
+### META
+
+Distinguir as diferentes etapas da fotossíntese.
+
+### LEITURA
+
+tipo: texto
+orientacao: Leia o trecho abaixo.
+conteudo: Nas membranas dos tilacoides, a clorofila absorve a energia luminosa e sua excitação libera um elétron que prontamente é capturado por uma enzima carregadora de elétrons, o NADP. O reestabelecimento do elétron ocorre a partir da quebra da molécula de água, de forma que, esta se transforma em íons H+ livres e gás oxigênio. Em outras palavras, a luz quebra a molécula da água e transporta um elétron para o NADP.
+
+### PERGUNTA
+
+id: funcao_agua
+enunciado: Qual o papel da água na fotossíntese?
+
+## OBJETIVO
+
+id: etapas_fotossintese_2
+titulo: Detalhamento das etapas da fotossíntese II.
+
+### META
+
+Descrever as transformações de energia que ocorrem ao longo dos processos do metabolismo energético..
+
+### LEITURA
+
+tipo: texto
+orientacao: Leia o trecho abaixo.
+conteudo: Quando o NADP captura um elétron, ele também captura um íon H+ e se transforma em NAPDH. Com isso, a quantidade de íons H+ de um lado da membrana diminui, e como na quebra d'água há formação de ións H+, a quantidade destes do outro lado aumenta. Dessa forma, temos uma diferença de concentração propícia para a difusão. Também nas membranas dos tilacoides, encontramos a ATPSintase, uma proteína que facilita a passagem dos íons H+ de um lado para o outro. Conforme estes atravessam a ATPsintase, a energia do movimento é utilizada pela proteína para gerar moléculas de ATP a partir de ADP e Fosfato.
+
+### PERGUNTA
+
+id: funcao_atpsintase
+enunciado: Como a energia luminosa vira energia potencial química na fotossíntese?
+
+## OBJETIVO
+
+id: etapas_fotossintese_3
+titulo: Detalhamento das etapas da fotossíntese III.
+
+### META
+
+Distinguir as diferentes etapas da fotossíntese.
+
+### LEITURA
+
+tipo: texto
+orientacao: Leia o trecho abaixo.
+conteudo: No estroma, ocorre o Ciclo das Pentoses, também conhecido como Ciclo de Calvin-Benson. Nesse processo, o gás carbônico é fixado e transformado em carboidrato. As ligações entre os átomos de carbono é formada a partir da energia (ATP) e do elétron (NADPH) produzido/capturado nas etapas anteriores.
+
+### PERGUNTA
+
+id: funcao_co2
+enunciado: Qual o papel do gás carbônico na fotossíntese? 
+
+## OBJETIVO
+
+id: explicacao_fotossintese
+titulo: Explicação do processo metabólico.
+
+### META
+
+Explicar os diferentes processos do metabolismo energético.
+
+### LEITURA
+
+tipo: material
+orientacao: Observe a imagem.
+imagem: images/fotossintese.png
+imagem_alt: Diagrama das etapas da fotossíntese
+
+### PERGUNTA
+
+id: fotossintese_exp
+enunciado: Relacione as três etapas da fotossíntese.
+
+## FINALIZACAO
+
+titulo: Finalize sua trilha
+mensagem: Hora de realizar as entregas e discutir com os colegas.
+
+### ACAO
+
+id: envio_plurall
+titulo: Responsabilidade/Organização
+instrucao: Fotografe as respostas do caderno e envie pela atividade indicada na Plurall.
+
+### ACAO
+
+id: discussao_teams
+titulo: Autonomia
+instrucao: Não se esqueça de olhar o Teams e participar da discussão em grupo.
