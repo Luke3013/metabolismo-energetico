@@ -15,11 +15,13 @@
       "id": "obtencao_energia",
       "titulo": "Obtenção de Energia",
       "meta": "Reconhecer a respiração celular como a principal forma de obtenção de energia pelos seres vivos.",
-      "leitura": {
-        "tipo": "material",
-        "orientacao": "Abra o Conecte Live - Biologia na página 135. Leia apenas o primeiro parágrafo do item \"Fermentação: uma alternativa à respiração celular\" com atenção.",
-        "conteudo": ""
-      },
+      "leituras": [
+        {
+          "tipo": "material",
+          "orientacao": "Abra o Conecte Live - Biologia na página 135. Leia apenas o primeiro parágrafo do item \"Fermentação: uma alternativa à respiração celular\" com atenção.",
+          "conteudo": ""
+        }
+      ],
       "perguntas": [
         {
           "id": "ligacao_quimica",
@@ -32,11 +34,13 @@
       "id": "identificar_mitocondria",
       "titulo": "Identificar as estruturas da mitocôndria.",
       "meta": "Reconhecer as organelas responsáveis pelo metabolismo energético em plantas e animais.",
-      "leitura": {
-        "tipo": "material",
-        "orientacao": "Abra o Conecte Live - Biologia na página 139. Leia o item \"Mitocôndrias: o local da respiração celular\" e preste atenção na representação da mitocôndria.",
-        "conteudo": ""
-      },
+      "leituras": [
+        {
+          "tipo": "material",
+          "orientacao": "Abra o Conecte Live - Biologia na página 139. Leia o item \"Mitocôndrias: o local da respiração celular\" e preste atenção na representação da mitocôndria.",
+          "conteudo": ""
+        }
+      ],
       "perguntas": [
         {
           "id": "estrutura_mitocondria",
@@ -49,11 +53,18 @@
       "id": "etapas_respiracao",
       "titulo": "Detalhamento das etapas da respiração celular.",
       "meta": "Distinguir as diferentes etapas da respiração celular.",
-      "leitura": {
-        "tipo": "texto",
-        "orientacao": "Leia o trecho abaixo.",
-        "conteudo": "O piruvato sofre mais uma degradação e se transforma em um Acetil (molécula com 2 carbonos) e gás carbônico - com formação de mais ATP e captura de um elétron pelo NAD. O Acetil é carregado para dentro da mitocôndria pela coenzima A e adentra o Ciclo do Ácido Cítrico, também conhecido como Ciclo de Krebs. Nesse processo, o Acetil é completamente degradado em 2 moléculas de gás carbônico, com formação de ATP e captura de elétron pelo NAD."
-      },
+      "leituras": [
+        {
+          "tipo": "texto",
+          "orientacao": "Leia o trecho abaixo.",
+          "conteudo": "Ainda no citosol, a glicose passa pela Glicólise, a primeira etapa da respiração celular. Nesse processo, o carboidrato de 6 carbonos (glicose) dá origem a 2 moléculas de 3 carbonos (piruvato). Na quebra da ligação química, há a formação de ATP e a captura de um elétron pelo NAD."
+        },
+        {
+          "tipo": "texto",
+          "orientacao": "Leia o trecho abaixo.",
+          "conteudo": "O piruvato sofre mais uma degradação e se transforma em um Acetil (molécula com 2 carbonos) e gás carbônico - com formação de mais ATP e captura de um elétron pelo NAD. O Acetil é carregado para dentro da mitocôndria pela coenzima A e adentra o Ciclo do Ácido Cítrico, também conhecido como Ciclo de Krebs. Nesse processo, o Acetil é completamente degradado em 2 moléculas de gás carbônico, com formação de ATP e captura de elétron pelo NAD."
+        }
+      ],
       "perguntas": [
         {
           "id": "funcao_nad",
@@ -66,11 +77,13 @@
       "id": "etapas_respiracao_2",
       "titulo": "Detalhamento das etapas da respiração celular II.",
       "meta": "Descrever as transformações de energia que ocorrem ao longo dos processos do metabolismo energético.",
-      "leitura": {
-        "tipo": "texto",
-        "orientacao": "Leia o trecho abaixo.",
-        "conteudo": "Sempre que o NAD captura um elétron, ele também captura um íon H+ e se transforma em NADH₂. Imerso na membrana das cristas mitocondriais, encontramos o complexo citocromo, que captura os elétrons do NADH₂, transformando-o em NAD novamente. O complexo citocromo entrega o elétron para o gás oxigênio do outro lado da membrana, transformando-o em água. Com isso, a quantidade de íons H+ de um lado da membrana diminui, e como na quebra do NADH₂ há formação de íons H+, a quantidade destes do outro lado aumenta. Dessa forma, temos uma diferença de concentração propícia para a difusão. Também nas membranas das cristas, encontramos a ATPSintase, uma proteína que facilita a passagem dos íons H+ de um lado para o outro. Conforme estes atravessam a ATPsintase, a energia do movimento é utilizada pela proteína para gerar moléculas de ATP a partir de ADP e Fosfato."
-      },
+      "leituras": [
+        {
+          "tipo": "texto",
+          "orientacao": "Leia o trecho abaixo.",
+          "conteudo": "Sempre que o NAD captura um elétron, ele também captura um íon H+ e se transforma em NADH₂. Imerso na membrana das cristas mitocondriais, encontramos o complexo citocromo, que captura os elétrons do NADH₂, transformando-o em NAD novamente. O complexo citocromo entrega o elétron para o gás oxigênio do outro lado da membrana, transformando-o em água. Com isso, a quantidade de íons H+ de um lado da membrana diminui, e como na quebra do NADH₂ há formação de íons H+, a quantidade destes do outro lado aumenta. Dessa forma, temos uma diferença de concentração propícia para a difusão. Também nas membranas das cristas, encontramos a ATPSintase, uma proteína que facilita a passagem dos íons H+ de um lado para o outro. Conforme estes atravessam a ATPsintase, a energia do movimento é utilizada pela proteína para gerar moléculas de ATP a partir de ADP e Fosfato."
+        }
+      ],
       "perguntas": [
         {
           "id": "funcao_atpsintase",
@@ -88,13 +101,15 @@
       "id": "explicacao_respiracao",
       "titulo": "Explicação do processo metabólico.",
       "meta": "Explicar os diferentes processos do metabolismo energético.",
-      "leitura": {
-        "tipo": "material",
-        "orientacao": "Observe a imagem.",
-        "conteudo": "",
-        "imagem": "images/respiracao.png",
-        "imagemAlt": "Diagrama das etapas da respiração celular"
-      },
+      "leituras": [
+        {
+          "tipo": "material",
+          "orientacao": "Observe a imagem.",
+          "conteudo": "",
+          "imagem": "images/respiracao.png",
+          "imagemAlt": "Diagrama das etapas da respiração celular"
+        }
+      ],
       "perguntas": [
         {
           "id": "respiracao_exp",

@@ -35,14 +35,18 @@ function tasksFor(page) {
       caption: action.legenda,
     }));
   }
+  const readings = page.leituras ?? (page.leitura ? [page.leitura] : []);
   return [
-    {
-      id: `${page.id}.leitura`, type: "Leitura", title: "Faça a leitura",
-      body: page.leitura.orientacao, content: page.leitura.conteudo,
-      image: page.leitura.imagem,
-      imageAlt: page.leitura.imagemAlt,
-      caption: page.leitura.legenda,
-    },
+    ...readings.map((reading, index) => ({
+      id: index === 0 ? `${page.id}.leitura` : `${page.id}.leitura.${index + 1}`,
+      type: readings.length === 1 ? "Leitura" : `Leitura ${index + 1} de ${readings.length}`,
+      title: "Faça a leitura",
+      body: reading.orientacao,
+      content: reading.conteudo,
+      image: reading.imagem,
+      imageAlt: reading.imagemAlt,
+      caption: reading.legenda,
+    })),
     ...page.perguntas.map((question, index) => ({
       id: `${page.id}.pergunta.${question.id}`,
       type: `Pergunta ${question.numero ?? index + 1}`,

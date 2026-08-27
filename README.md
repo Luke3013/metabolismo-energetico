@@ -41,6 +41,10 @@ legenda: A legenda é opcional.
 
 `imagem_alt` é obrigatório para acessibilidade. O motor aceita caminhos relativos dentro da pasta da trilha ou URLs HTTPS e interrompe a geração quando um arquivo local não existe.
 
+## Adicionar múltiplas leituras
+
+Um objetivo pode conter uma ou mais seções `### LEITURA`. O motor preserva a ordem em que elas aparecem e cria um checkpoint para cada leitura. A primeira mantém o identificador histórico `<objetivo>.leitura`; as seguintes usam `<objetivo>.leitura.2`, `<objetivo>.leitura.3` e assim por diante.
+
 ## Documentação operacional
 
 - [Integração com Google Sheets e Apps Script](INTEGRACAO_GOOGLE.md)

@@ -18,10 +18,18 @@ if (!trail.config?.trilhaId || !trail.config?.versao || !trail.config?.totalAlun
 const checkpointRows = [];
 let checkpointOrder = 1;
 for (const objective of trail.objetivos) {
-  checkpointRows.push([
-    `${objective.id}.leitura`, checkpointOrder++, objective.id,
-    `Leitura — ${objective.titulo}`, true,
-  ]);
+  const readings = objective.leituras ?? (objective.leitura ? [objective.leitura] : []);
+  readings.forEach((_, index) => {
+    const readingId = index === 0
+      ? `${objective.id}.leitura`
+      : `${objective.id}.leitura.${index + 1}`;
+    const readingLabel = readings.length === 1
+      ? `Leitura — ${objective.titulo}`
+      : `Leitura ${index + 1} de ${readings.length} — ${objective.titulo}`;
+    checkpointRows.push([
+      readingId, checkpointOrder++, objective.id, readingLabel, true,
+    ]);
+  });
   for (const question of objective.perguntas) {
     checkpointRows.push([
       `${objective.id}.pergunta.${question.id}`, checkpointOrder++, objective.id,

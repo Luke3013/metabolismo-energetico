@@ -154,6 +154,27 @@ def split_sections(lines: list[str], marker: str) -> list[list[str]]:
     return result
 
 
+def subsections(
+    lines: list[str],
+    heading: str,
+    stop_headings: set[str],
+) -> list[list[str]]:
+    result: list[list[str]] = []
+    for start, line in enumerate(lines):
+        if line.strip() != heading:
+            continue
+        end = next(
+            (
+                index
+                for index in range(start + 1, len(lines))
+                if lines[index].strip() in stop_headings
+            ),
+            len(lines),
+        )
+        result.append(lines[start + 1 : end])
+    return result
+
+
 def subsection(lines: list[str], heading: str, stop_headings: set[str]) -> list[str]:
     try:
         start = next(i for i, line in enumerate(lines) if line.strip() == heading) + 1
@@ -184,9 +205,16 @@ def parse_trilha(path: Path) -> dict:
         top = key_values(block[: next((i for i, x in enumerate(block) if x.strip().startswith("### ")), len(block))])
         goal_lines = subsection(block, "### META", {"### LEITURA", "### PERGUNTA"})
         goal = text_from(goal_lines, set(meta))
-        reading_lines = subsection(block, "### LEITURA", {"### PERGUNTA"})
-        reading = key_values(reading_lines)
-        question_blocks = split_sections(block, "### PERGUNTA")
+        reading_blocks = subsections(
+            block,
+            "### LEITURA",
+            {"### LEITURA", "### PERGUNTA"},
+        )
+        question_blocks = subsections(
+            block,
+            "### PERGUNTA",
+            {"### LEITURA", "### PERGUNTA"},
+        )
 
         oid = top.get("id", "")
         if not oid or not top.get("titulo") or not goal:
@@ -194,10 +222,35 @@ def parse_trilha(path: Path) -> dict:
         if oid in used_ids:
             errors.append(f"Objetivo {number}: id duplicado: {oid}")
         used_ids.add(oid)
-        if reading.get("tipo") not in {"texto", "material"}:
-            errors.append(f"Objetivo {number}: tipo de leitura deve ser texto ou material")
-        if not reading.get("orientacao"):
-            errors.append(f"Objetivo {number}: leitura precisa de orientacao")
+        if not reading_blocks:
+            errors.append(f"Objetivo {number}: inclua pelo menos uma LEITURA")
+
+        readings: list[dict] = []
+        for reading_number, reading_block in enumerate(reading_blocks, 1):
+            reading = key_values(reading_block)
+            if reading.get("tipo") not in {"texto", "material"}:
+                errors.append(
+                    f"Objetivo {number}, leitura {reading_number}: "
+                    "tipo deve ser texto ou material"
+                )
+            if not reading.get("orientacao"):
+                errors.append(
+                    f"Objetivo {number}, leitura {reading_number}: "
+                    "orientacao é obrigatória"
+                )
+            readings.append(
+                {
+                    "tipo": reading.get("tipo", "material"),
+                    "orientacao": reading.get("orientacao", ""),
+                    "conteudo": reading.get("conteudo", ""),
+                    **media_from(
+                        reading,
+                        f"Objetivo {number}, leitura {reading_number}",
+                        path.parent,
+                        errors,
+                    ),
+                }
+            )
 
         questions: list[dict] = []
         for q_number, q_block in enumerate(question_blocks, 1):
@@ -230,17 +283,7 @@ def parse_trilha(path: Path) -> dict:
                 "titulo": top.get("titulo", ""),
                 "meta": goal,
                 **media_from(top, f"Objetivo {number}", path.parent, errors),
-                "leitura": {
-                    "tipo": reading.get("tipo", "material"),
-                    "orientacao": reading.get("orientacao", ""),
-                    "conteudo": reading.get("conteudo", ""),
-                    **media_from(
-                        reading,
-                        f"Objetivo {number}, leitura",
-                        path.parent,
-                        errors,
-                    ),
-                },
+                "leituras": readings,
                 "perguntas": questions,
             }
         )
@@ -292,7 +335,10 @@ def main() -> int:
         config = parse_config(root / "config.txt")
         trail = parse_trilha(root / "trilha.txt")
         output = {"config": config, **trail}
-        checkpoints = sum(1 + len(item["perguntas"]) for item in trail["objetivos"])
+        checkpoints = sum(
+            len(item["leituras"]) + len(item["perguntas"])
+            for item in trail["objetivos"]
+        )
         checkpoints += len(trail["finalizacao"]["acoes"])
         print(f"Trilha válida: {len(trail['objetivos'])} objetivos e {checkpoints} checkpoints.")
         if args.check:
