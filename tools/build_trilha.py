@@ -277,6 +277,18 @@ def parse_trilha(path: Path) -> dict:
                 }
             )
 
+        activities: list[dict] = []
+        reading_index = 0
+        question_index = 0
+        for line in block:
+            heading = line.strip()
+            if heading == "### LEITURA":
+                activities.append({"categoria": "leitura", **readings[reading_index]})
+                reading_index += 1
+            elif heading == "### PERGUNTA":
+                activities.append({"categoria": "pergunta", **questions[question_index]})
+                question_index += 1
+
         objectives.append(
             {
                 "id": oid,
@@ -285,6 +297,7 @@ def parse_trilha(path: Path) -> dict:
                 **media_from(top, f"Objetivo {number}", path.parent, errors),
                 "leituras": readings,
                 "perguntas": questions,
+                "atividades": activities,
             }
         )
 

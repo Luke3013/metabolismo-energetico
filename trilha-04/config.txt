@@ -1,0 +1,6 @@
+trilha_id: celula_divisao_celular
+versao: 1
+titulo: Célula e Divisão Celular
+total_alunos: 78
+tema: esmeralda
+efeitos_sonoros: sim

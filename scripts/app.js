@@ -15,6 +15,8 @@ const progressTrack = document.querySelector(".progress-track");
 const progressLabel = document.querySelector("#progress-label");
 const toast = document.querySelector("#toast");
 
+function hasBackend() { return Boolean(trail?.config?.appsScriptUrl); }
+
 function allPages() {
   return [
     ...trail.objetivos.map((objective) => ({ type: "objective", ...objective })),
@@ -36,6 +38,33 @@ function tasksFor(page) {
     }));
   }
   const readings = page.leituras ?? (page.leitura ? [page.leitura] : []);
+  if (Array.isArray(page.atividades)) {
+    let readingIndex = 0;
+    return page.atividades.map((activity, index) => {
+      if (activity.categoria === "leitura") {
+        readingIndex += 1;
+        return {
+          id: readingIndex === 1 ? `${page.id}.leitura` : `${page.id}.leitura.${readingIndex}`,
+          type: readings.length === 1 ? "Leitura" : `Leitura ${readingIndex} de ${readings.length}`,
+          title: "Faça a leitura",
+          body: activity.orientacao,
+          content: activity.conteudo,
+          image: activity.imagem,
+          imageAlt: activity.imagemAlt,
+          caption: activity.legenda,
+        };
+      }
+      return {
+        id: `${page.id}.pergunta.${activity.id}`,
+        type: `Pergunta ${activity.numero ?? index + 1}`,
+        title: "Responda no caderno",
+        body: activity.enunciado,
+        image: activity.imagem,
+        imageAlt: activity.imagemAlt,
+        caption: activity.legenda,
+      };
+    });
+  }
   return [
     ...readings.map((reading, index) => ({
       id: index === 0 ? `${page.id}.leitura` : `${page.id}.leitura.${index + 1}`,
@@ -174,7 +203,7 @@ function taskTemplate(task) {
       ${task.content ? `<p class="reading-text">${task.content}</p>` : ""}
       ${mediaTemplate(task)}
       ${task.link ? `<p><a href="${task.link}" target="_blank" rel="noopener">Abrir recurso</a></p>` : ""}
-      <div class="collective"><span>Progresso da turma</span><strong>${collectiveFor(task)}% já concluiu</strong></div>
+      ${hasBackend() ? `<div class="collective"><span>Progresso da turma</span><strong>${collectiveFor(task)}% já concluiu</strong></div>` : ""}
       <button class="confirm-control ${complete ? "is-complete" : ""} ${pending ? "is-pending" : ""}" data-confirm="${task.id}" ${complete ? "disabled" : ""} aria-label="${complete ? "Tarefa concluída" : "Deslize ou toque para concluir"}">
         <span class="confirm-control__knob" aria-hidden="true">${complete ? "✓" : "→"}</span>
         <span class="confirm-control__label">${complete ? (pending ? "Enviando..." : "Concluído") : "Deslize para concluir"}</span>
@@ -200,7 +229,7 @@ function render() {
       <p class="goal">${page.type === "final" ? page.mensagem : page.meta}</p>
       ${mediaTemplate(page)}
       <div class="task-list">${visibleTasks.map(taskTemplate).join("")}</div>
-      ${finalComplete ? `<div class="completion"><strong>Trilha concluída!</strong><span>Seus checkpoints foram registrados. Você pode voltar para consultar as etapas.</span></div>` : ""}
+      ${finalComplete ? `<div class="completion"><strong>Trilha concluída!</strong><span>${hasBackend() ? "Seus checkpoints foram registrados." : "Seu progresso ficou salvo somente neste dispositivo."} Você pode voltar para consultar as etapas.</span></div>` : ""}
       <nav class="page-nav" aria-label="Navegação entre objetivos">
         ${currentPage > 0 ? `<button class="nav-button nav-button--previous" data-previous><span aria-hidden="true">←</span><span>Anterior</span></button>` : `<span></span>`}
         ${pageComplete && !finalComplete ? `<button class="nav-button nav-button--next" data-next><span>Próximo</span><span aria-hidden="true">→</span></button>` : ""}
@@ -225,6 +254,13 @@ function render() {
 
 async function completeTask(taskId) {
   if (isComplete(taskId)) return;
+  if (!hasBackend()) {
+    state.completed[taskId] = { pending: false, occurredAtClient: new Date().toISOString() };
+    persist();
+    render();
+    showToast("Etapa concluída");
+    return;
+  }
   const event = {
     eventId: createEventId(),
     trailId: trail.config.trilhaId,
@@ -245,7 +281,7 @@ async function completeTask(taskId) {
 function persist() { saveState(trail.config.trilhaId, trail.config.versao, state, trail.config.appsScriptUrl || "mock"); }
 
 async function syncPending() {
-  if (!navigator.onLine || !state.pending.length || syncInProgress) return;
+  if (!hasBackend() || !navigator.onLine || !state.pending.length || syncInProgress) return;
   syncInProgress = true;
   let failed = false;
   try {
@@ -283,14 +319,20 @@ async function start() {
     title.textContent = trail.titulo;
     document.title = trail.titulo;
     state = loadState(trail.config.trilhaId, trail.config.versao, trail.config.appsScriptUrl || "mock");
-    if (!state.studentId) {
+    if (hasBackend() && !state.studentId) {
       if (!navigator.onLine) throw new Error("Conecte-se à internet para iniciar a trilha.");
       state.registrationId = state.registrationId || createEventId();
       persist();
       state.studentId = (await createStudent(trail.config, state.registrationId)).studentId;
       persist();
     }
-    studentBadge.textContent = state.studentId;
+    if (hasBackend()) {
+      studentBadge.textContent = state.studentId;
+    } else {
+      studentBadge.textContent = "LOCAL";
+      studentBadge.setAttribute("aria-label", "Progresso salvo somente neste dispositivo");
+      studentBadge.title = "Progresso salvo somente neste dispositivo";
+    }
 
     const selectCurrentPage = () => {
       const pages = allPages();

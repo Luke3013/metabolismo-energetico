@@ -1,0 +1,180 @@
+{
+  "config": {
+    "trilhaId": "celula_divisao_celular",
+    "versao": 1,
+    "titulo": "Célula e Divisão Celular",
+    "totalAlunos": 78,
+    "appsScriptUrl": "",
+    "tema": "esmeralda",
+    "efeitosSonoros": true
+  },
+  "titulo": "Célula e Divisão Celular",
+  "descricao": "Uma trilha sobre organelas, cromossomos e divisão celular.",
+  "objetivos": [
+    {
+      "id": "organelas_citoplasmaticas",
+      "titulo": "Organelas citoplasmáticas",
+      "meta": "Reconhecer as principais organelas citoplasmáticas e suas funções.",
+      "leituras": [
+        {
+          "tipo": "material",
+          "orientacao": "Abra o Conecte Live - Biologia na página 123 e faça a leitura com atenção.",
+          "conteudo": ""
+        }
+      ],
+      "perguntas": [
+        {
+          "id": "funcoes_re_golgi",
+          "numero": 1,
+          "enunciado": "Localize, na Unidade 3, as funções do retículo endoplasmático e do complexo golgiense e registre-as no caderno."
+        }
+      ],
+      "atividades": [
+        {
+          "categoria": "leitura",
+          "tipo": "material",
+          "orientacao": "Abra o Conecte Live - Biologia na página 123 e faça a leitura com atenção.",
+          "conteudo": ""
+        },
+        {
+          "categoria": "pergunta",
+          "id": "funcoes_re_golgi",
+          "numero": 1,
+          "enunciado": "Localize, na Unidade 3, as funções do retículo endoplasmático e do complexo golgiense e registre-as no caderno."
+        }
+      ]
+    },
+    {
+      "id": "composicao_cromossomos",
+      "titulo": "Cromossomos e DNA",
+      "meta": "Reconhecer que os cromossomos são compostos por DNA.",
+      "leituras": [
+        {
+          "tipo": "material",
+          "orientacao": "Abra o Conecte Live - Biologia na página 147. Leia a partir do item \"O material genético\" até a imagem da página 148.",
+          "conteudo": ""
+        }
+      ],
+      "perguntas": [
+        {
+          "id": "nome_composicao_cromossomo",
+          "numero": 2,
+          "enunciado": "Por que o cromossomo é chamado dessa forma? Qual a sua composição química?"
+        }
+      ],
+      "atividades": [
+        {
+          "categoria": "leitura",
+          "tipo": "material",
+          "orientacao": "Abra o Conecte Live - Biologia na página 147. Leia a partir do item \"O material genético\" até a imagem da página 148.",
+          "conteudo": ""
+        },
+        {
+          "categoria": "pergunta",
+          "id": "nome_composicao_cromossomo",
+          "numero": 2,
+          "enunciado": "Por que o cromossomo é chamado dessa forma? Qual a sua composição química?"
+        }
+      ]
+    },
+    {
+      "id": "mitose_meiose",
+      "titulo": "Mitose e meiose",
+      "meta": "Entender em que situações os organismos vivos realizam mitose e meiose.",
+      "leituras": [
+        {
+          "tipo": "material",
+          "orientacao": "Abra o Conecte Live - Biologia na página 151. Leia a partir do item \"Os dois tipos de divisão celular\".",
+          "conteudo": ""
+        }
+      ],
+      "perguntas": [
+        {
+          "id": "situacoes_divisao",
+          "numero": 3,
+          "enunciado": "Em quais situações um organismo realiza mitose? E meiose?"
+        }
+      ],
+      "atividades": [
+        {
+          "categoria": "leitura",
+          "tipo": "material",
+          "orientacao": "Abra o Conecte Live - Biologia na página 151. Leia a partir do item \"Os dois tipos de divisão celular\".",
+          "conteudo": ""
+        },
+        {
+          "categoria": "pergunta",
+          "id": "situacoes_divisao",
+          "numero": 3,
+          "enunciado": "Em quais situações um organismo realiza mitose? E meiose?"
+        }
+      ]
+    },
+    {
+      "id": "numero_cromossomos",
+      "titulo": "Manutenção e redução do número de cromossomos",
+      "meta": "Compreender os mecanismos de manutenção e redução do número de cromossomos de uma célula em divisão.",
+      "leituras": [
+        {
+          "tipo": "material",
+          "orientacao": "Abra o Conecte Live - Biologia nas páginas 152 e 153. Leia até o final do quadro com as fases da mitose.",
+          "conteudo": ""
+        },
+        {
+          "tipo": "material",
+          "orientacao": "Abra o Conecte Live - Biologia nas páginas 155 a 157. Leia o conteúdo, sem a necessidade de estudar as subfases da prófase I.",
+          "conteudo": ""
+        }
+      ],
+      "perguntas": [
+        {
+          "id": "separacao_cromatides",
+          "numero": 4,
+          "enunciado": "Em qual fase da mitose ocorre a separação das cromátides-irmãs? Essa separação é um processo reducional?"
+        },
+        {
+          "id": "separacao_homologos",
+          "numero": 5,
+          "enunciado": "Em qual fase da meiose ocorre a separação dos cromossomos homólogos? Essa separação é um processo reducional?"
+        }
+      ],
+      "atividades": [
+        {
+          "categoria": "leitura",
+          "tipo": "material",
+          "orientacao": "Abra o Conecte Live - Biologia nas páginas 152 e 153. Leia até o final do quadro com as fases da mitose.",
+          "conteudo": ""
+        },
+        {
+          "categoria": "pergunta",
+          "id": "separacao_cromatides",
+          "numero": 4,
+          "enunciado": "Em qual fase da mitose ocorre a separação das cromátides-irmãs? Essa separação é um processo reducional?"
+        },
+        {
+          "categoria": "leitura",
+          "tipo": "material",
+          "orientacao": "Abra o Conecte Live - Biologia nas páginas 155 a 157. Leia o conteúdo, sem a necessidade de estudar as subfases da prófase I.",
+          "conteudo": ""
+        },
+        {
+          "categoria": "pergunta",
+          "id": "separacao_homologos",
+          "numero": 5,
+          "enunciado": "Em qual fase da meiose ocorre a separação dos cromossomos homólogos? Essa separação é um processo reducional?"
+        }
+      ]
+    }
+  ],
+  "finalizacao": {
+    "titulo": "Finalize sua trilha",
+    "mensagem": "Revise o percurso antes de encerrar.",
+    "acoes": [
+      {
+        "id": "revisao_respostas",
+        "titulo": "Revisão final",
+        "instrucao": "Confira se todas as respostas estão completas e se relacionam diretamente aos objetivos estudados."
+      }
+    ]
+  }
+}

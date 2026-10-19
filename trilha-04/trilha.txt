@@ -1,0 +1,101 @@
+# TRILHA
+
+titulo: Célula e Divisão Celular
+descricao: Uma trilha sobre organelas, cromossomos e divisão celular.
+
+## OBJETIVO
+
+id: organelas_citoplasmaticas
+titulo: Organelas citoplasmáticas
+
+### META
+
+Reconhecer as principais organelas citoplasmáticas e suas funções.
+
+### LEITURA
+
+tipo: material
+orientacao: Abra o Conecte Live - Biologia na página 123 e faça a leitura com atenção.
+
+### PERGUNTA
+
+id: funcoes_re_golgi
+enunciado: Localize, na Unidade 3, as funções do retículo endoplasmático e do complexo golgiense e registre-as no caderno.
+
+## OBJETIVO
+
+id: composicao_cromossomos
+titulo: Cromossomos e DNA
+
+### META
+
+Reconhecer que os cromossomos são compostos por DNA.
+
+### LEITURA
+
+tipo: material
+orientacao: Abra o Conecte Live - Biologia na página 147. Leia a partir do item "O material genético" até a imagem da página 148.
+
+### PERGUNTA
+
+id: nome_composicao_cromossomo
+enunciado: Por que o cromossomo é chamado dessa forma? Qual a sua composição química?
+
+## OBJETIVO
+
+id: mitose_meiose
+titulo: Mitose e meiose
+
+### META
+
+Entender em que situações os organismos vivos realizam mitose e meiose.
+
+### LEITURA
+
+tipo: material
+orientacao: Abra o Conecte Live - Biologia na página 151. Leia a partir do item "Os dois tipos de divisão celular".
+
+### PERGUNTA
+
+id: situacoes_divisao
+enunciado: Em quais situações um organismo realiza mitose? E meiose?
+
+## OBJETIVO
+
+id: numero_cromossomos
+titulo: Manutenção e redução do número de cromossomos
+
+### META
+
+Compreender os mecanismos de manutenção e redução do número de cromossomos de uma célula em divisão.
+
+### LEITURA
+
+tipo: material
+orientacao: Abra o Conecte Live - Biologia nas páginas 152 e 153. Leia até o final do quadro com as fases da mitose.
+
+### PERGUNTA
+
+id: separacao_cromatides
+enunciado: Em qual fase da mitose ocorre a separação das cromátides-irmãs? Essa separação é um processo reducional?
+
+### LEITURA
+
+tipo: material
+orientacao: Abra o Conecte Live - Biologia nas páginas 155 a 157. Leia o conteúdo, sem a necessidade de estudar as subfases da prófase I.
+
+### PERGUNTA
+
+id: separacao_homologos
+enunciado: Em qual fase da meiose ocorre a separação dos cromossomos homólogos? Essa separação é um processo reducional?
+
+## FINALIZACAO
+
+titulo: Finalize sua trilha
+mensagem: Revise o percurso antes de encerrar.
+
+### ACAO
+
+id: revisao_respostas
+titulo: Revisão final
+instrucao: Confira se todas as respostas estão completas e se relacionam diretamente aos objetivos estudados.

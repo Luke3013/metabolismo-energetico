@@ -11,12 +11,15 @@ Aplicação mobile-first para conduzir alunos por objetivos, leituras, perguntas
 - `tools/apps_script_Code.gs`: interface mínima de registro.
 - `tools/build_planilha.mjs`: gerador do modelo de planilha.
 
+O campo `apps_script_url` é opcional. Sem ele, a trilha funciona sem identificação ou envio de checkpoints e mantém o progresso somente no navegador usado pelo aluno.
+
 ## Gerar e validar a trilha
 
 ```powershell
 python tools/build_trilha.py .
 python tools/build_trilha.py trilha-02
 python tools/build_trilha.py trilha-03
+python tools/build_trilha.py trilha-04
 
 python tools/build_trilha.py trilha-02 --check
 ```
